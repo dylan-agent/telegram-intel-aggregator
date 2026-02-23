@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-intel-aggregator"
+version = "0.1.0"
+description = "Telegram channel intelligence aggregator with Discord reporting"
+requires-python = ">=3.11"
+dependencies = [
+    "telethon>=1.36,<2",
+    "aiohttp>=3.9,<4",
+    "apscheduler>=3.10,<4",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+]
+
+[project.scripts]
+intel-aggregator = "intel_aggregator.main:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/intel_aggregator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

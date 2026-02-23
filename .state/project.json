@@ -1,0 +1,7 @@
+{
+  "name": "telegram-intel-aggregator",
+  "status": "in_progress",
+  "created": "2026-02-23T02:35:00-05:00",
+  "owner": "dylan-agent",
+  "stack": ["python", "telethon", "sqlite", "discord-webhook"]
+}

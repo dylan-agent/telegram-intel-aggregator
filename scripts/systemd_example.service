@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Intel Aggregator – Live Listener
+After=network.target
+
+[Service]
+Type=simple
+User=intel
+WorkingDirectory=/opt/telegram-intel-aggregator
+EnvironmentFile=/opt/telegram-intel-aggregator/.env
+ExecStart=/opt/telegram-intel-aggregator/.venv/bin/intel-aggregator run-live
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
